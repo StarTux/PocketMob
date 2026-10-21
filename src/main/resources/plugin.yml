@@ -1,7 +1,7 @@
 main: com.cavetale.pocketmob.PocketMobPlugin
 name: PocketMob
 version: 0.1
-api-version: '26.1.2'
+api-version: '26.3'
 description: Capture mob in spawn eggs.
 author: StarTux
 website: https://cavetale.com
