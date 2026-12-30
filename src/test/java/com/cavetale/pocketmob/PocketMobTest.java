@@ -13,7 +13,6 @@ import org.junit.Assert;
 import org.junit.Test;
 
 public final class PocketMobTest {
-    private static final int CUSTOM_MODEL_DATA = 908301;
 
     /**
      * Every mob needs an entry in two enums in Mytems.  This fails
@@ -27,7 +26,7 @@ public final class PocketMobTest {
             if (MobType.mobTypeOf(entityType) == null) continue;
             if (PocketMobType.of(entityType) != null) continue;
             mytems.add("    POCKET_" + entityType + "(PocketMob.class, " + getSpawnEgg(entityType)
-                       + ", " + CUSTOM_MODEL_DATA + ", (char) 0, POCKET_MOB),");
+                       + ", POCKET_MOB, NO_ICON),");
             pocketMobTypes.add("    " + entityType + "(Mytems.POCKET_" + entityType + ", EntityType." + entityType + "),");
         }
         Assert.assertTrue("Missing in com.cavetale.mytems.Mytems:\n" + String.join("\n", mytems)
