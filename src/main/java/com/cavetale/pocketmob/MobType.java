@@ -56,6 +56,8 @@ public enum MobType {
         case OAK_CHEST_BOAT:
         case PALE_OAK_BOAT:
         case PALE_OAK_CHEST_BOAT:
+        case POPLAR_BOAT:
+        case POPLAR_CHEST_BOAT:
         case SPRUCE_BOAT:
         case SPRUCE_CHEST_BOAT:
 
@@ -66,6 +68,7 @@ public enum MobType {
         case BREEZE_WIND_CHARGE:
         case CHEST_MINECART:
         case COMMAND_BLOCK_MINECART:
+        case CUSHION:
         case DRAGON_FIREBALL:
         case EGG:
         case ENDER_PEARL:
@@ -81,6 +84,7 @@ public enum MobType {
         case FURNACE_MINECART:
         case GLOW_ITEM_FRAME:
         case HOPPER_MINECART:
+        case ICE_BALL:
         case INTERACTION:
         case ITEM:
         case ITEM_DISPLAY:
@@ -180,6 +184,7 @@ public enum MobType {
         case ENDERMAN:
         case ENDERMITE:
         case EVOKER:
+        case FROSTBITE:
         case GHAST:
         case GIANT:
         case GUARDIAN:

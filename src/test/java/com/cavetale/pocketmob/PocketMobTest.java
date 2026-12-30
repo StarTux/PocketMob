@@ -1,5 +1,6 @@
 package com.cavetale.pocketmob;
 
+import com.cavetale.mytems.item.pocketmob.PocketMobType;
 import java.io.PrintStream;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -13,18 +14,25 @@ import org.junit.Test;
 
 public final class PocketMobTest {
     private static final int CUSTOM_MODEL_DATA = 908301;
-    private final List<EntityType> types = new ArrayList<>();
 
     /**
-     * This is used to update the Mytems enum every update.
+     * Every mob needs an entry in two enums in Mytems.  This fails
+     * after a Minecraft update and lists the missing lines.
      */
     @Test
-    public void dump() {
-        makeTypes();
-        System.out.println("\ncom.cavetale.mytems.Mytems\n");
-        dumpMytems();
-        System.out.println("\ncom.cavetale.mytems.item.pocketmob.PocketMobType\n");
-        dumpPocketMobTypes();
+    public void testMissing() {
+        final List<String> mytems = new ArrayList<>();
+        final List<String> pocketMobTypes = new ArrayList<>();
+        for (EntityType entityType : EntityType.values()) {
+            if (MobType.mobTypeOf(entityType) == null) continue;
+            if (PocketMobType.of(entityType) != null) continue;
+            mytems.add("    POCKET_" + entityType + "(PocketMob.class, " + getSpawnEgg(entityType)
+                       + ", " + CUSTOM_MODEL_DATA + ", (char) 0, POCKET_MOB),");
+            pocketMobTypes.add("    " + entityType + "(Mytems.POCKET_" + entityType + ", EntityType." + entityType + "),");
+        }
+        Assert.assertTrue("Missing in com.cavetale.mytems.Mytems:\n" + String.join("\n", mytems)
+                          + "\nMissing in com.cavetale.mytems.item.pocketmob.PocketMobType:\n" + String.join("\n", pocketMobTypes),
+                          mytems.isEmpty());
     }
 
     @Test
@@ -71,50 +79,11 @@ public final class PocketMobTest {
         return list;
     }
 
-    private void makeTypes() {
-        for (EntityType entityType : EntityType.values()) {
-            final MobType mobType = MobType.mobTypeOf(entityType);
-            if (mobType == null) continue;
-            types.add(entityType);
-        }
-        Collections.sort(types, (a, b) -> a.name().compareTo(b.name()));
-    }
-
-    private void dumpMytems() {
-        for (EntityType entityType : types) {
-            final MobType mobType = MobType.mobTypeOf(entityType);
-            if (mobType == null) continue;
-            Material material;
-            try {
-                material = Material.valueOf(entityType.name() + "_SPAWN_EGG");
-            } catch (IllegalArgumentException iae) {
-                System.out.println("// Irregular");
-                material = getIrregularSpawnEgg(entityType);
-            }
-            System.out.println("POCKET_" + entityType
-                               + "("
-                               + "PocketMob.class"
-                               + ", " + material
-                               + ", " + CUSTOM_MODEL_DATA
-                               + ", (char) 0"
-                               + ", POCKET_MOB"
-                               + "),");
-        }
-    }
-
-    private void dumpPocketMobTypes() {
-        for (EntityType entityType : types) {
-            final MobType mobType = MobType.mobTypeOf(entityType);
-            if (mobType == null) continue;
-            final SpawnEggColor seg = SpawnEggColor.valueOf(entityType.name());
-            System.out.println(entityType
-                               + "("
-                               + "Mytems." + "POCKET_" + entityType
-                               + ", EntityType." + entityType
-                               + ", 0x" + Integer.toHexString(seg.layer0)
-                               + ", 0x" + Integer.toHexString(seg.layer1)
-                               + "),");
-        }
+    private Material getSpawnEgg(final EntityType entityType) {
+        final Material material = Material.getMaterial(entityType.name() + "_SPAWN_EGG");
+        return material != null
+            ? material
+            : getIrregularSpawnEgg(entityType);
     }
 
     private Material getIrregularSpawnEgg(EntityType type) {
